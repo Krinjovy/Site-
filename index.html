@@ -174,5 +174,104 @@
         <div class="card-phone">📞 +7 (777) ***-**-34</div>
         <div class="card-status">🎧 Дауыстық хабарлама жіберді (0:11)</div>
       </div>
-      <button type="button" class="card-btn" onclick="event.stopPropagation(); goOffer();">Ашу ▶</
-        
+      <button type="button" class="card-btn" onclick="event.stopPropagation(); goOffer();">Ашу ▶</button>
+    </div>
+
+    <!-- Анкета 6 (45+ Ауыл) -->
+    <div class="card" onclick="goOffer()">
+      <div class="card-ava-wrap">
+        <img class="card-ava" id="ava6" src="" alt="Роза">
+        <div class="card-online"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"><span>Роза, 45 <span class="ru-badge">• Қоңырат</span></span> <span class="dist-badge">📍 4.7 км</span></div>
+        <div class="card-phone">📞 +7 (705) ***-**-90</div>
+        <div class="card-status">💬 «Осы ауданнанмын, маған жазшы 😊»</div>
+      </div>
+      <button type="button" class="card-btn" onclick="event.stopPropagation(); goOffer();">Жазу 💬</button>
+    </div>
+
+    <!-- Анкета 7 (45+ Ауыл) -->
+    <div class="card" onclick="goOffer()">
+      <div class="card-ava-wrap">
+        <img class="card-ava" id="ava7" src="" alt="Бақытгүл">
+        <div class="card-online"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"><span>Бақытгүл, 49 <span class="ru-badge">• Найман</span></span> <span class="dist-badge">📍 5.3 км</span></div>
+        <div class="card-phone">📞 +7 (708) ***-**-12</div>
+        <div class="card-status">💬 «Сөзіне берік ер азамат іздеймін...»</div>
+      </div>
+      <button type="button" class="card-btn" onclick="event.stopPropagation(); goOffer();">Жазу 💬</button>
+    </div>
+
+    <!-- Анкета 8 (45+ Ауыл) -->
+    <div class="card" onclick="goOffer()">
+      <div class="card-ava-wrap">
+        <img class="card-ava" id="ava8" src="" alt="Күлпаш">
+        <div class="card-online"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"><span>Күлпаш, 52 <span class="ru-badge">• Адай</span></span> <span class="dist-badge">📍 6.1 км</span></div>
+        <div class="card-phone">📞 +7 (747) ***-**-77</div>
+        <div class="card-status">💬 «Үй шаруасына пысықпын, сөйлесейік»</div>
+      </div>
+      <button type="button" class="card-btn" onclick="event.stopPropagation(); goOffer();">Жазу 💬</button>
+    </div>
+
+    <button type="button" class="main-cta" onclick="goOffer()">
+      🔓 WhatsApp нөмірлерді ашу және жазу
+    </button>
+  </div>
+
+  <div class="footer">18+ · Құпиялылық сақталады · Қазақстан</div>
+
+  <script>
+    setTimeout(function() {
+      var scanner = document.getElementById('scannerScreen');
+      var results = document.getElementById('resultsScreen');
+      if (scanner) scanner.style.display = 'none';
+      if (results) results.style.display = 'flex';
+      try {
+        if (navigator.vibrate) navigator.vibrate([70, 50, 70]);
+        if (typeof fbq === 'function') fbq('track', 'ViewContent');
+      } catch (e) {}
+    }, 1800);
+
+    const DEFAULT_OFFER_URL = "https://dieebjh.adfllows.com/c/77d601875df99"; 
+    
+    try {
+      document.getElementById('ava1').src = "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava2').src = "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava3').src = "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava4').src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava5').src = "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava6').src = "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava7').src = "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=150&auto=format&fit=crop&q=80";
+      document.getElementById('ava8').src = "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=150&auto=format&fit=crop&q=80";
+    } catch (e) {}
+
+    let isRedirecting = false;
+
+    function goOffer() {
+      if (isRedirecting) return;
+      isRedirecting = true;
+
+      const currentParams = window.location.search;
+      let targetUrl = DEFAULT_OFFER_URL;
+
+      if (currentParams && currentParams.length > 1) {
+        targetUrl += (targetUrl.includes('?') ? '&' : '?') + currentParams.substring(1);
+      }
+
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 180);
+    }
+  </script>
+</body>
+</html>
